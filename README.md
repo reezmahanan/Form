@@ -10,6 +10,8 @@ A modern, responsive contact form with PHP validation and elegant styling. Clean
 
 **Localhost URL:** `http://localhost:3307/Contact-Form/Contactform.php`
 
+**phpMyAdmin:** `http://localhost/phpmyadmin/`
+
 Make sure XAMPP Apache server is running on port 3307.
 
 ## 📸 Demo
