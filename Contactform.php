@@ -164,7 +164,7 @@
             <?php
             // Define variables and set to empty values
             $name = $email = $gender = $comment = $website = "";
-            $nameErr = $emailErr = $genderErr = "";
+            $nameErr = $emailErr = $genderErr = $websiteErr = "";
             $successMessage = "";
             
             if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -191,10 +191,12 @@
                 }
                 
                 // Validate website
-                $website = test_input($_POST["website"]);
-                // Check if URL address syntax is valid
-                if (!empty($website) && !preg_match("/\b(?:(?:https?|ftp):\/\/|www\.)[-a-z0-9+&@#\/%?=~_|!:,.;]*[-a-z0-9+&@#\/%=~_|]/i", $website)) {
-                    $website = "";
+                if (!empty($_POST["website"])) {
+                    $website = test_input($_POST["website"]);
+                    // Check if URL address syntax is valid
+                    if (!preg_match("/\b(?:(?:https?|ftp):\/\/|www\.)[-a-z0-9+&@#\/%?=~_|!:,.;]*[-a-z0-9+&@#\/%=~_|]/i", $website)) {
+                        $websiteErr = "Invalid URL format";
+                    }
                 }
                 
                 // Validate comment
@@ -208,7 +210,7 @@
                 }
                 
                 // If no errors, show success message
-                if (empty($nameErr) && empty($emailErr) && empty($genderErr)) {
+                if (empty($nameErr) && empty($emailErr) && empty($genderErr) && empty($websiteErr)) {
                     $successMessage = "Thank you for your submission! We'll get back to you soon.";
                     // Reset form values
                     $name = $email = $gender = $comment = $website = "";
@@ -252,6 +254,9 @@
                     <div class="form-group">
                         <label for="website">Website</label>
                         <input type="text" id="website" name="website" class="form-control" value="<?php echo $website; ?>" placeholder="Enter your website (optional)">
+                        <?php if (!empty($websiteErr)): ?>
+                            <span class="error"><?php echo $websiteErr; ?></span>
+                        <?php endif; ?>
                     </div>
                     
                     <div class="form-group">
