@@ -167,7 +167,7 @@ This project is licensed under the MIT License — see the LICENSE file for deta
 
 If you have questions or issues, please [open an issue](https://github.com/reezmahanan/Contact-Form/issues) in the repository.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - PHP Documentation
 - Modern CSS techniques and responsive design patterns
